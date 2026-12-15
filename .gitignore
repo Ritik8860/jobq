@@ -1,0 +1,27 @@
+# Go binaries
+/jobq
+*.exe
+*.out
+*.test
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+
+# Test coverage
+coverage.out
+coverage.html
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+
+# OS files
+.DS_Store
