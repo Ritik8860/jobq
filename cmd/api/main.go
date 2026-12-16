@@ -9,6 +9,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/Ritik8860/jobq/internal/jobs"
 	"github.com/Ritik8860/jobq/internal/storage/postgres"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/joho/godotenv"
@@ -49,9 +50,13 @@ func main() {
 
 	log.Println("connected to PostgreSQL")
 
+	store := postgres.NewStore(pool)
+	jobHandler := jobs.NewHandler(store)
+
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", healthHandler)
 	mux.HandleFunc("GET /ready", readyHandler(pool))
+	mux.HandleFunc("POST /jobs", jobHandler.CreateJob)
 
 	server := &http.Server{
 		Addr:              ":8080",
